@@ -1,0 +1,104 @@
+// 1. VARIÁVEIS (Requirement: Variáveis SASS)
+$primary-color: #00d1b2;
+$secondary-color: #f4a200;
+$dark-bg: #0f1923;
+$text-muted: #6c757d;
+$border-radius: 12px;
+
+// 2. MIXIN (Requirement: Mixins com @include)
+@mixin transition-standard {
+    transition: all 0.3s ease-in-out;
+}
+
+@mixin flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+// Estilos Gerais
+body {
+    font-family: 'Sora', sans-serif;
+    color: #333;
+}
+
+// 3. NESTING e 4. FUNÇÕES DE COR (Requirement: Nesting & darken/lighten)
+.navbar {
+    padding: 1rem 0;
+    
+    .navbar-brand {
+        letter-spacing: 2px;
+        span {
+            color: $primary-color;
+        }
+    }
+}
+
+.hero-section {
+    background: linear-gradient(rgba(15, 25, 35, 0.8), rgba(15, 25, 35, 0.8)), 
+                url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    min-height: 85vh;
+
+    h1 span {
+        color: $primary-color;
+    }
+
+    .btn-primary {
+        background-color: $primary-color;
+        border: none;
+        padding: 12px 30px;
+        @include transition-standard;
+
+        &:hover {
+            background-color: darken($primary-color, 12%); // Função SASS
+            transform: scale(1.05);
+        }
+    }
+}
+
+.section-title {
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    span {
+        color: $primary-color;
+    }
+}
+
+// Customização dos Cards (BEM-ish + Nesting)
+.tech-card {
+    border: 1px solid #eee;
+    border-radius: $border-radius;
+    @include transition-standard;
+
+    &:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        border-bottom: 4px solid $primary-color;
+        
+        .card-title {
+            color: $primary-color;
+        }
+    }
+
+    .card-title {
+        font-weight: 700;
+        @include transition-standard;
+    }
+}
+
+// Efeito na Imagem Tech
+.img-tech {
+    border-radius: $border-radius;
+    @include transition-standard;
+    
+    &:hover {
+        filter: brightness(1.1);
+    }
+}
+
+// Loop simples para utilitários de opacidade (Opcional - Extra)
+@for $i from 1 through 3 {
+    .opacity-#{$i} { opacity: $i * 0.3; }
+}
